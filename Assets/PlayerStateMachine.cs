@@ -1,4 +1,4 @@
-
+using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,9 +12,7 @@ public class PlayerStateMachine : MonoBehaviour
     public float absoluteMaxSpeed = 6f;
     public float mouseSpeed = 2f;
     public bool sprint;
-    public GameObject footStepParticles;
-    GameObject leftFootPart, rightFootPart;
-    public GameObject leftFoot, rightFoot;
+    public GameObject coin;
 
     //our data-validated enum
     public enum playerState
@@ -28,8 +26,6 @@ public class PlayerStateMachine : MonoBehaviour
     public playerState myState;
 
     Animator myAnim;
-    MeshRenderer myMesh;
-    Material myMat;
     Rigidbody myRB;
     AudioSource myAudio;
 
@@ -42,16 +38,9 @@ public class PlayerStateMachine : MonoBehaviour
     {
         myAnim = GetComponent<Animator>();
         myRB = GetComponent<Rigidbody>();
-        myMesh = GetComponent<MeshRenderer>();
-        myMat = myMesh.material;
         TryGetComponent<AudioSource>(out myAudio);
         myRB.maxLinearVelocity = absoluteMaxSpeed;
         canJump = true;
-
-        leftFootPart = Instantiate(footStepParticles, Vector3.zero, Quaternion.identity);
-        rightFootPart = Instantiate(footStepParticles, Vector3.zero, Quaternion.identity);
-        leftFootPart.SetActive(false);
-        rightFootPart.SetActive(false);
     }
 
     // Update is called once per frame
@@ -74,19 +63,16 @@ public class PlayerStateMachine : MonoBehaviour
         {
             case playerState.BLUE:
                 //Debug.Log("blue");
-                myMat.color = Color.blue;
                 blueCam.Prioritize();
                 return;
 
             case playerState.RED:
                 //Debug.Log("red");
-                myMat.color = Color.red;
                 redCam.Prioritize();
                 return;
 
             case playerState.GREEN:
                 //Debug.Log("green");
-                myMat.color = Color.green;
                 greenCam.Prioritize();
                 return;
 
@@ -142,30 +128,6 @@ public class PlayerStateMachine : MonoBehaviour
         myAnim.SetFloat("speed", myRB.linearVelocity.magnitude);
 
 
-    }
-
-    public void LeftFootStep(AudioClip c)
-    {
-        Debug.Log("left foot stepped");
-        if (myAudio != null)
-        {
-            myAudio.PlayOneShot(c);
-        }
-        leftFootPart.SetActive(false);
-        leftFootPart.transform.position = leftFoot.transform.position;
-        leftFootPart.SetActive(true);
-    }
-
-    public void RightFootStep(AudioClip c)
-    {
-        Debug.Log("right foot stepped");
-        if (myAudio != null)
-        {
-            myAudio.PlayOneShot(c);
-        }
-        rightFootPart.SetActive(false);
-        rightFootPart.transform.position = rightFoot.transform.position;
-        rightFootPart.SetActive(true);
     }
 
 

@@ -4,24 +4,27 @@ public class Shopkeeper : MonoBehaviour
 {
     public GameObject shopPanel;
 
-    private void Start()
+    void Start()
     {
         shopPanel.SetActive(false);
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
+   
             shopPanel.SetActive(true);
         }
-    }
 
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
+
             shopPanel.SetActive(false);
-        }
+    }
+
+    public void CloseShop()
+    {
+        shopPanel.SetActive(false);
     }
 }

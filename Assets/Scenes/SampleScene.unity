@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 10832339}
   - component: {fileID: 10832338}
   m_Layer: 5
-  m_Name: Close Shop Button
+  m_Name: Close Shop (Button)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -153,9 +153,9 @@ RectTransform:
   - {fileID: 1371564930}
   m_Father: {fileID: 376989971}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -428, y: -201}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 86, y: 25}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &10832338
@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 10832339}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 825811841}
+        m_TargetAssemblyTypeName: Shopkeeper, Assembly-CSharp
+        m_MethodName: CloseShop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &10832339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5205,6 +5217,7 @@ GameObject:
   - component: {fileID: 57776544}
   - component: {fileID: 57776543}
   - component: {fileID: 57776545}
+  - component: {fileID: 57776546}
   m_Layer: 5
   m_Name: Treasure Shop
   m_TagString: Untagged
@@ -5345,6 +5358,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coins: 0
   coinText: {fileID: 0}
+--- !u!114 &57776546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57776541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57201f1d4b00c08448841b52ba70f7b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinManager: {fileID: 1746347110}
+  treasure: {fileID: 422931729}
+  treasurePrice: 20
 --- !u!1 &118845578
 GameObject:
   m_ObjectHideFlags: 0
@@ -20818,12 +20846,12 @@ GameObject:
   - component: {fileID: 422931731}
   - component: {fileID: 422931730}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Treasure
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &422931730
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20868,7 +20896,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: b742f0066ef01452c98d6871eabdeec0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20907,7 +20935,7 @@ Transform:
   m_GameObject: {fileID: 422931729}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.89, y: -0.35, z: 35.64}
+  m_LocalPosition: {x: 22.18, y: -0.35, z: 35.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36300,7 +36328,7 @@ GameObject:
   - component: {fileID: 691056293}
   - component: {fileID: 691056292}
   m_Layer: 5
-  m_Name: Treasure - 20 Diamonds
+  m_Name: Treasure - 20 Diamonds (Text)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76470,7 +76498,7 @@ GameObject:
   - component: {fileID: 1371564932}
   - component: {fileID: 1371564931}
   m_Layer: 5
-  m_Name: Close Shop
+  m_Name: Close Shop (Text)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76607,7 +76635,7 @@ GameObject:
   - component: {fileID: 1438123152}
   - component: {fileID: 1438123151}
   m_Layer: 5
-  m_Name: Buy Treasure
+  m_Name: Buy Treasure (Text)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101780,9 +101808,8 @@ GameObject:
   - component: {fileID: 2071879219}
   - component: {fileID: 2071879218}
   - component: {fileID: 2071879217}
-  - component: {fileID: 2071879220}
   m_Layer: 5
-  m_Name: Buy Treasure Button
+  m_Name: Buy Treasure (Button)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101852,13 +101879,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: 57201f1d4b00c08448841b52ba70f7b7, type: 3}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 57776546}
+        m_TargetAssemblyTypeName: TreasureShop, Assembly-CSharp
+        m_MethodName: BuyTreasure
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -101902,21 +101929,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2071879215}
   m_CullTransparentMesh: 1
---- !u!114 &2071879220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071879215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57201f1d4b00c08448841b52ba70f7b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coinManager: {fileID: 0}
-  treasure: {fileID: 0}
-  treasurePrice: 20
 --- !u!1 &2125057878
 GameObject:
   m_ObjectHideFlags: 0

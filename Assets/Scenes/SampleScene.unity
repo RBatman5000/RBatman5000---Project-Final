@@ -30811,9 +30811,9 @@ MonoBehaviour:
   redCam: {fileID: 1827297774}
   greenCam: {fileID: 368695599}
   blueCam: {fileID: 1141260372}
-  speed: 501.8
-  jumpForce: 296.6
-  absoluteMaxSpeed: 6
+  speed: 1150.9
+  jumpForce: 1761.6
+  absoluteMaxSpeed: 2000
   mouseSpeed: 2
   sprint: 0
   coin: {fileID: 0}
